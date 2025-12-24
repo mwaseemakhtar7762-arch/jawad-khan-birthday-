@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Jawad Khan!</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #ffecd2, #fcb69f);
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            padding-top: 50px;
+        }
+        h1 {
+            font-size: 50px;
+            color: #ff4081;
+            text-shadow: 3px 3px 6px #00000050;
+            margin-bottom: 20px;
+        }
+        p {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 50px;
+        }
+        .cake {
+            position: relative;
+            width: 150px;
+            height: 100px;
+            margin: 0 auto;
+            perspective: 500px;
+        }
+        .cake-layer {
+            width: 150px;
+            height: 50px;
+            background: #ff6f61;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            position: absolute;
+            left: 0;
+            transform-style: preserve-3d;
+            animation: bounce 1s infinite alternate;
+        }
+        .cake-layer.top {
+            top: 0;
+            height: 50px;
+            background: #ffb347;
+        }
+        .cake-layer.bottom {
+            top: 50px;
+            background: #ff6f61;
+        }
+        .candle {
+            width: 10px;
+            height: 30px;
+            background: yellow;
+            position: absolute;
+            top: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+            animation: flicker 0.5s infinite alternate;
+        }
+        .flame {
+            width: 0;
+            height: 0;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-bottom: 15px solid orange;
+            position: absolute;
+            top: -15px;
+            left: -5px;
+            border-radius: 50%;
+        }
+        @keyframes bounce {
+            0% { transform: rotateX(0deg); }
+            100% { transform: rotateX(5deg); }
+        }
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scaleY(1); }
+            50% { transform: translateX(-50%) scaleY(1.2); }
+            100% { transform: translateX(-50%) scaleY(1); }
+        }
+        .balloons {
+            position: absolute;
+            top: 20px;
+            left: 10%;
+            display: flex;
+            gap: 20px;
+        }
+        .balloon {
+            width: 40px;
+            height: 60px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: relative;
+            animation: float 4s ease-in-out infinite alternate;
+        }
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            width: 2px;
+            height: 20px;
+            background: #555;
+        }
+        @keyframes float {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+    <h1>Happy Birthday Jawad Khan!</h1>
+    <p>Wishing you a day full of love, joy, and cake 🎂</p>
+
+    <div class="balloons">
+        <div class="balloon" style="background:red;"></div>
+        <div class="balloon" style="background:blue;"></div>
+        <div class="balloon" style="background:green;"></div>
+    </div>
+
+    <div class="cake">
+        <div class="cake-layer top"></div>
+        <div class="cake-layer bottom"></div>
+        <div class="candle">
+            <div class="flame"></div>
+        </div>
+    </div>
+</body>
+</html>
